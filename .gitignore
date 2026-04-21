@@ -1,1 +1,13 @@
-/src/test/java/com/example/usermini/service/impl/UserServiceImplTest.java
+# Gradle
+.gradle/
+build/
+
+# IntelliJ
+.idea/
+*.iml
+
+# Logs
+*.log
+
+# OS
+.DS_Store
