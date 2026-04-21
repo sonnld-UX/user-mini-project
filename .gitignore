@@ -1,0 +1,26 @@
+# Gradle
+.gradle/
+build/
+
+# Java
+*.class
+*.log
+*.tmp
+
+# Generated sources (JTE, annotation processing)
+build/generated/
+build/generated-sources/
+
+# IntelliJ
+.idea/
+*.iml
+out/
+
+# OS
+.DS_Store
+
+# Logs
+logs/
+
+# Env
+.env
