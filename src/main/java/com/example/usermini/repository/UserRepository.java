@@ -11,12 +11,6 @@ import java.util.Optional;
 
 @JdbcRepository(dialect = Dialect.POSTGRES)
 public interface UserRepository extends CrudRepository<User, Long> {
-    @Query(value = """
-            SELECT * FROM users
-            WHERE email = :email
-            LIMIT 1
-            """, nativeQuery = true)
-    Optional<User> findByEmail(String email);
 
     boolean existsByEmail(String email);
 
