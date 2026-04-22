@@ -27,7 +27,7 @@
 <h1>Create User</h1>
 <a class="btn" href="/users">Back to list</a>
 
-@if (!errors.isEmpty())
+@if (errors != null && !errors.isEmpty())
     <ul class="errors">
         @for (var err : errors)
             <li>${err}</li>
@@ -35,7 +35,7 @@
     </ul>
 @endif
 
-<form method="post" action="/users/create">
+<form id="create-user-form" method="post" action="/users/create">
     <label>Email
         <input type="email" name="email" value="${email}" required>
     </label>
@@ -49,5 +49,47 @@
         <button type="submit">Create</button>
     </div>
 </form>
+<script>
+    (function () {
+        const createForm = document.getElementById("create-user-form");
+        if (!createForm) return;
+
+        createForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const submitButton = createForm.querySelector("button[type='submit']");
+            if (submitButton) submitButton.disabled = true;
+
+            try {
+                const formData = new FormData(createForm);
+                const payload = {
+                    email: String(formData.get("email") ?? ""),
+                    name: String(formData.get("name") ?? ""),
+                    password: String(formData.get("password") ?? "")
+                };
+
+                const response = await fetch(createForm.action, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "text/html,application/json"
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.redirected) {
+                    window.location.assign(response.url);
+                    return;
+                }
+
+                window.location.reload();
+            } catch (error) {
+                console.error("Create user submit failed", error);
+            } finally {
+                if (submitButton) submitButton.disabled = false;
+            }
+        });
+    })();
+</script>
 </body>
 </html>

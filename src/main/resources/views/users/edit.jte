@@ -28,7 +28,7 @@
 <h1>Edit User #${id}</h1>
 <a class="btn" href="/users">Back to list</a>
 
-@if (!errors.isEmpty())
+@if (errors != null && !errors.isEmpty())
     <ul class="errors">
         @for (var err : errors)
             <li>${err}</li>
@@ -36,7 +36,7 @@
     </ul>
 @endif
 
-<form method="post" action="/users/edit/${id}">
+<form id="edit-user-form" method="post" action="/users/edit/${id}">
     <label>Email
         <input type="email" name="email" value="${email}" required>
     </label>
@@ -50,5 +50,47 @@
         <button type="submit">Save</button>
     </div>
 </form>
+<script>
+    (function () {
+        const editForm = document.getElementById("edit-user-form");
+        if (!editForm) return;
+
+        editForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const submitButton = editForm.querySelector("button[type='submit']");
+            if (submitButton) submitButton.disabled = true;
+
+            try {
+                const formData = new FormData(editForm);
+                const payload = {
+                    email: String(formData.get("email") ?? ""),
+                    name: String(formData.get("name") ?? ""),
+                    password: String(formData.get("password") ?? "")
+                };
+
+                const response = await fetch(editForm.action, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "text/html,application/json"
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.redirected) {
+                    window.location.assign(response.url);
+                    return;
+                }
+
+                window.location.reload();
+            } catch (error) {
+                console.error("Edit user submit failed", error);
+            } finally {
+                if (submitButton) submitButton.disabled = false;
+            }
+        });
+    })();
+</script>
 </body>
 </html>

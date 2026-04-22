@@ -1,7 +1,7 @@
 package com.example.usermini.service.impl;
 
-import com.example.usermini.dto.UserCreateForm;
-import com.example.usermini.dto.UserUpdateForm;
+import com.example.usermini.dto.request.UserCreateForm;
+import com.example.usermini.dto.request.UserUpdateForm;
 import com.example.usermini.model.User;
 import com.example.usermini.repository.UserRepository;
 import com.example.usermini.service.UserMailService;
